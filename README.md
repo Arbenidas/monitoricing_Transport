@@ -1,17 +1,27 @@
-# transport_monitoring
+# Transport Monitoring
 
-A new Flutter project.
+Flutter dashboard that shows passenger activity on a bus fleet in real time. The interface listens to a Firestore collection and updates the counters, alerts and map as events arrive.
 
-## Getting Started
+## What it does
 
-This project is a starting point for a Flutter application.
+- Main dashboard with KPIs, an analytics chart, alerts and a live map.
+- Fleet screen and a detail screen for each unit.
+- `scripts/edge_camera/motion_detector.py` detects motion with OpenCV and records clips from a camera.
+- `scripts/vertex_ai_reid.py` compares two images with Vertex AI embeddings to estimate if they show the same person.
 
-A few resources to get you started if this is your first Flutter project:
+## Stack
 
-- [Lab: Write your first Flutter app](https://docs.flutter.dev/get-started/codelab)
-- [Cookbook: Useful Flutter samples](https://docs.flutter.dev/cookbook)
+Flutter, Provider, Cloud Firestore, `fl_chart`, `flutter_map`, Python and OpenCV.
 
-For help getting started with Flutter development, view the
-[online documentation](https://docs.flutter.dev/), which offers tutorials,
-samples, guidance on mobile development, and a full API reference.
-# monitoricing_Transport
+## Run it
+
+```bash
+flutter pub get
+flutter run -d chrome
+```
+
+The app reads the `live_stream` collection. To use your own Firebase project, run `flutterfire configure`. `lib/services/mock_ai_service.dart` has a mock service for working without Firebase.
+
+## Status
+
+Prototype. The Firebase values in the repository identify the project and are not secrets. Access to the data must be limited with Firestore security rules.
